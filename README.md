@@ -1,22 +1,29 @@
-# Acolhe — Protótipo
+# Acolhe — Sistema (MVP, protótipo)
 
 Projeto de Elizeu Roberto Candido, construído com apoio de IA e revisado por ele.
 Código aberto para estudo. **Somente dados fictícios** — nunca usar com dados reais de crianças neste protótipo.
 
-## O que demonstra
-- Cadastro de criança acolhida com campos condicionais (deficiência abre local de referência; "ainda sem local" vira pendência).
-- Rede de referência da instituição (UBS/CRAS/SPVV) com exceção por criança.
-- Visita supervisionada puxando só o nome da mãe daquela criança.
-- Pseudonimização antes da conferência de coerência: a IA vê "Criança A" e "Genitora 1", reduzindo exposição; revisão humana antes do envio.
-- Aprovação humana nomeada com hash da versão; editar depois invalida a aprovação.
-- Documento final só depois da aprovação.
-
 Regra central: redigir não é aprovar; aprovar não é agir.
 
-## Como testar
-Abra `index.html` no navegador. Não precisa instalar nada.
+## O que já funciona (abra `index.html` no navegador)
+1. **Login fictício** do profissional (qualquer nome/senha; nada sai do navegador).
+2. **Cadastro de criança** com campos condicionais:
+   - deficiência abre local de referência; "ainda sem local" vira pendência visível;
+   - medicação contínua abre nome/dose/dia/horário em tabela e gera relatório de medicação para orientadores;
+   - visita supervisionada puxa automaticamente só o nome da mãe daquela criança, com dia/horário em tabela.
+3. **PIA editável** em tabela: área, objetivo, ação, responsável, prazo e monitoramento (adicionar/excluir linhas).
+4. **Relatório editável**, com rascunho gerado a partir do cadastro e do PIA.
+5. **Pseudonimização com revisão humana**: nomes viram Criança A / Genitora 1 / Genitor 2; o texto pseudonimizado é editável e a conferência só libera após a revisão ser marcada. Pseudonimizar reduz a exposição, não garante anonimato.
+6. **Conferência de coerência local**: idade incompatível com "adolescente", campos vazios, prazos vencidos/futuros incoerentes, nome real vazando no texto pseudonimizado.
+7. **Aprovação humana nomeada** com hash SHA-256 da versão exata; editar depois invalida a aprovação automaticamente.
+8. **Documento final imprimível/PDF** só com aprovação válida (hash igual ao aprovado).
+9. **Desacolhimento** (inclusive evasão com pendência de B.O.) muda todos os monitoramentos do PIA para conclusivo.
+10. **Tudo salvo no navegador** (localStorage): fechar e abrir mantém os dados fictícios.
 
-## Próximos passos combinados
-1. Testar e corrigir com o Elizeu.
-2. Publicar o código aberto no GitHub para o grupo de estudos ajudar.
-3. Hospedar o protótipo na AWS (S3/Amplify + Lambda + DynamoDB), só dados fictícios, camada gratuita e alarme de faturamento de US$ 1.
+## Como testar
+Abra `index.html` no navegador. Não precisa instalar nada nem de internet.
+
+## Limites honestos
+- Protótipo de estudo: sem servidor, sem contas reais, sem criptografia de ponta a ponta ainda.
+- Dado real só depois de segurança provada, contrato e estrutura de operador sob LGPD/ECA.
+- Próximos passos combinados: testar/corrigir com Elizeu, depois hospedar o protótipo (só dados fictícios) para teste.

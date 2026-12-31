@@ -1,140 +1,270 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Acolhe — Portal de Relatórios Sociais — Protótipo</title>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Acolhe — Sistema (protótipo com dados fictícios)</title>
 <style>
-body{font-family:system-ui,sans-serif;margin:0;background:#f4f6f8;color:#17202a}
-header{background:#14532d;color:#fff;padding:16px 20px}header h1{margin:0;font-size:20px}header p{margin:4px 0 0;opacity:.9;font-size:13px}
-main{max-width:980px;margin:0 auto;padding:16px}.card{background:#fff;border:1px solid #dde3e8;border-radius:12px;padding:16px;margin:14px 0}
-label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}input,select,textarea{width:100%;box-sizing:border-box;padding:9px;border:1px solid #b9c4cc;border-radius:8px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:640px){.grid{grid-template-columns:1fr}}
-button{background:#15803d;color:#fff;border:0;border-radius:8px;padding:10px 16px;font-weight:700;cursor:pointer;margin:6px 6px 0 0}
-button.sec{background:#e8eef2;color:#17202a}.warn{background:#fff7e6;border:1px solid #f0c36d;padding:10px;border-radius:8px}
-.ok{background:#eaf7ee;border:1px solid #8fd0a4;padding:10px;border-radius:8px}.small{font-size:12px;color:#5b6b76}
-.cond{display:none;background:#f8fafc;border:1px dashed #b9c4cc;border-radius:8px;padding:10px;margin-top:8px}
-table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid #e3e8ec;padding:7px;text-align:left}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,sans-serif;margin:0;background:#f4f6f8;color:#17202a}
+header{background:#14532d;color:#fff;padding:16px 20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+header h1{margin:0;font-size:22px}header p{margin:4px 0 0;opacity:.92;font-size:13px}
+main{max-width:1040px;margin:0 auto;padding:16px}
+.card{background:#fff;border:1px solid #dde3e8;border-radius:12px;padding:16px;margin:14px 0}
+.card h2{margin:0 0 6px;font-size:18px}.card h3{margin:14px 0 6px;font-size:15px}
+label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:9px;border:1px solid #b9c4cc;border-radius:8px;font:inherit;background:#fff}
+textarea{min-height:90px}textarea.big{min-height:170px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media(max-width:720px){.grid,.grid3{grid-template-columns:1fr}}
+button{background:#15803d;color:#fff;border:0;border-radius:8px;padding:10px 16px;font-weight:700;cursor:pointer;margin:8px 6px 0 0}
+button.sec{background:#e8eef2;color:#17202a}button.danger{background:#b91c1c}button:disabled{opacity:.45;cursor:not-allowed}
+.warn{background:#fff7e6;border:1px solid #f0c36d;padding:10px;border-radius:8px;margin:10px 0}
+.ok{background:#eaf7ee;border:1px solid #8fd0a4;padding:10px;border-radius:8px;margin:10px 0}
+.bad{background:#fdecec;border:1px solid #f0a3a3;padding:10px;border-radius:8px;margin:10px 0}
+.small{font-size:12px;color:#5b6b76}.cond{display:none;background:#f8fafc;border:1px dashed #9fb3bf;border-radius:8px;padding:12px;margin-top:10px}
+.cond.on{display:block}.badge{display:inline-block;background:#fef3c7;border:1px solid #f0c36d;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700}
+.badge.green{background:#dcfce7;border-color:#8fd0a4}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px solid #e3e8ec;padding:6px;text-align:left;vertical-align:top}
+td input,td select,td textarea{padding:6px;min-width:90px}td textarea{min-height:44px}
+.tablewrap{overflow-x:auto}
+nav.steps{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}nav.steps a{background:#fff;border:1px solid #cfd8de;border-radius:999px;padding:6px 12px;color:#14532d;text-decoration:none;font-size:13px;font-weight:600}
+.childbtn{display:block;width:100%;text-align:left;background:#eef6f0;color:#17202a;border:1px solid #bcd8c2}
+.childbtn.sel{background:#15803d;color:#fff}
+#docFinal{background:#fff;border:1px solid #999;padding:28px;line-height:1.55}
+#docFinal h2{text-align:center}#docFinal .inst{text-align:center;border-bottom:2px solid #14532d;padding-bottom:10px}
+.hidden{display:none!important}
+@media print{body{background:#fff}header,main>*{display:none!important}main{padding:0}#secDoc{display:block!important;border:0;margin:0;padding:0}#secDoc .noprint{display:none!important}#docFinal{border:0}}
 </style></head><body>
-<header><h1>Acolhe — Portal de Relatórios Sociais — Protótipo</h1><p>Dados 100% fictícios. Nenhuma criança real. Redigir não é aprovar; aprovar não é agir.</p></header>
+<header><div><h1>Acolhe</h1><p>Sistema de PIA e relatórios sociais — protótipo, somente dados fictícios. Redigir não é aprovar; aprovar não é agir.</p></div>
+<div id="userBox" class="hidden"><span id="userName"></span> <button class="sec" id="btnLogout">Sair</button></div></header>
 <main>
-<section class="card"><h2>1. Profissional</h2><div class="grid">
-<div><label>Login</label><input value="elizeu.profissional"></div>
-<div><label>Senha</label><input type="password" value="demonstracao"></div></div>
-<p class="small">Instituição fictícia: SAICA Girassol. UBS de referência, CRAS e SPVV cadastrados uma vez para todas as crianças; exceção só por criança.</p></section>
+<section class="card" id="secLogin"><h2>Entrar</h2>
+<p class="small">Login fictício para testar. Use qualquer nome e senha; nada sai deste navegador.</p>
+<label>Seu nome (profissional)</label><input id="loginNome" placeholder="Ex.: Elizeu Roberto Candido">
+<label>Função</label><select id="loginFuncao"><option>Assistente social</option><option>Psicólogo(a)</option><option>Educador(a) social</option><option>Coordenação</option></select>
+<label>Senha (fictícia)</label><input id="loginSenha" type="password" placeholder="qualquer senha">
+<button id="btnLogin">Entrar no Acolhe</button></section>
 
-<section class="card"><h2>2. Cadastro da criança fictícia</h2><div class="grid">
-<div><label>Nome completo (fictício)</label><input id="nome" value="Maria Clara Exemplo"></div>
-<div><label>Idade</label><input id="idade" type="number" value="7"></div>
-<div><label>Nome da mãe (fictício)</label><input id="mae" value="Ana Paula Exemplo"></div>
-<div><label>Data do acolhimento</label><input id="acolhimento" type="date" value="2026-11-10"></div>
-<div><label>Motivo do acolhimento</label><select onchange="toggle('motivoOutro',this.value==='outro'?'sim':'nao')"><option>Negligência</option><option>Abandono</option><option>Violência</option><option>Situação de rua</option><option value="outro">Outro (digitar)</option></select>
-<div class="cond" id="motivoOutro"><input placeholder="Digite o motivo"></div></div>
-<div><label>Vara</label><select id="vara"><option>Vara padrão da instituição</option><option>Outra vara (exceção desta criança)</option></select></div>
+<div id="app" class="hidden">
+<nav class="steps"><a href="#secCriancas">1 Crianças</a><a href="#secCadastro">2 Cadastro</a><a href="#secPia">3 PIA</a><a href="#secRelatorio">4 Relatório</a><a href="#secConferencia">5 Conferência</a><a href="#secAprovacao">6 Aprovação</a><a href="#secDoc">7 Documento final</a><a href="#secDesacolhimento">8 Desacolhimento</a></nav>
+<div class="warn"><strong>Dados fictícios apenas.</strong> Este protótipo salva tudo no seu navegador (localStorage). Nunca coloque dados reais de criança aqui.</div>
+
+<section class="card" id="secCriancas"><h2>1. Crianças atendidas</h2><div id="listaCriancas"></div>
+<button id="btnNova">+ Cadastrar nova criança</button>
+<button class="sec" id="btnExemplo">Restaurar exemplo fictício</button></section>
+
+<section class="card" id="secCadastro"><h2>2. Cadastro da criança</h2><div id="pendencias"></div>
+<div class="grid">
+<div><label>Nome da criança *</label><input data-f="nome"></div>
+<div><label>Data de nascimento *</label><input data-f="nascimento" type="date"></div>
+<div><label>Sexo</label><select data-f="sexo"><option value="">Selecione</option><option>Feminino</option><option>Masculino</option><option>Outro</option></select></div>
+<div><label>Data do acolhimento</label><input data-f="acolhimento" type="date"></div>
+<div><label>Nome da mãe</label><input data-f="mae"></div>
+<div><label>Nome do pai (se houver)</label><input data-f="pai"></div>
+<div><label>Motivo do acolhimento</label><select data-f="motivo"><option value="">Selecione</option><option>Negligência</option><option>Violência</option><option>Abandono</option><option>Situação de rua</option><option>Outro</option></select></div>
+<div><label>Escola</label><input data-f="escola"></div>
+<div><label>UBS de referência da instituição</label><input data-f="ubs" placeholder="UBS vinculada ao SAICA"></div>
+<div><label>CRAS de referência</label><input data-f="cras"></div>
+<div><label>Vara / processo</label><input data-f="vara"></div>
+<div><label>Irmãos acolhidos</label><input data-f="irmaos" placeholder="Nomes fictícios ou 'não tem'"></div>
 </div>
-<label>A criança tem deficiência?</label><select id="def" onchange="toggle('defBox',this.value)"><option value="nao">Não</option><option value="sim">Sim</option></select>
-<div class="cond" id="defBox"><label>Local de referência do tratamento</label>
-<select id="defLocal"><option>AACD (fictício)</option><option>Outro centro de cuidados</option><option>Ainda sem local de referência</option></select>
-<p class="small">Se marcar “ainda sem local”, o cadastro segue, mas fica pendência visível de encaminhamento.</p></div>
-<label>Usa medicação contínua?</label><select onchange="toggle('medBox',this.value)"><option value="nao">Não</option><option value="sim">Sim</option></select>
-<div class="cond" id="medBox"><div class="grid"><div><label>Medicação e dose</label><input id="medNome" placeholder="Ex.: fictícia 5 mg" oninput="relatorioMed()"></div>
-<div><label>Dia</label><select id="medDia" onchange="relatorioMed()"><option>Segunda</option><option>Terça</option><option>Quarta</option><option>Quinta</option><option>Sexta</option><option>Sábado</option><option>Domingo</option><option>Todos os dias</option></select></div><div><label>Horário</label><select id="medHora" onchange="relatorioMed()"><option>00:00</option><option>00:30</option><option>01:00</option><option>01:30</option><option>02:00</option><option>02:30</option><option>03:00</option><option>03:30</option><option>04:00</option><option>04:30</option><option>05:00</option><option>05:30</option><option>06:00</option><option>06:30</option><option>07:00</option><option>07:30</option><option>08:00</option><option>08:30</option><option>09:00</option><option>09:30</option><option>10:00</option><option>10:30</option><option>11:00</option><option>11:30</option><option>12:00</option><option>12:30</option><option>13:00</option><option>13:30</option><option>14:00</option><option>14:30</option><option>15:00</option><option>15:30</option><option>16:00</option><option>16:30</option><option>17:00</option><option>17:30</option><option>18:00</option><option>18:30</option><option>19:00</option><option>19:30</option><option>20:00</option><option>20:30</option><option>21:00</option><option>21:30</option><option>22:00</option><option>22:30</option><option>23:00</option><option>23:30</option></select></div><div><label>Responsável</label><input id="medResp" placeholder="Orientador do plantão" oninput="relatorioMed()"></div></div>
-<div id="medRelatorio" class="warn" style="margin-top:10px"></div></div>
-<label>Visita supervisionada?</label><select id="visita" onchange="toggle('visBox',this.value);puxarMae()"><option value="nao">Não</option><option value="sim">Sim</option></select>
-<div class="cond" id="visBox"><p>Parte da visita: <strong id="maeVisita"></strong></p>
-<div class="grid"><div><label>Quem supervisiona</label><input placeholder="Profissional responsável"></div>
-<div><label>Dia da visita desta família</label><select><option>Segunda</option><option>Terça</option><option>Quarta</option><option>Quinta</option><option>Sexta</option><option>Sábado</option><option>Domingo</option><option>Todos os dias</option></select></div><div><label>Horário</label><select><option>00:00</option><option>00:30</option><option>01:00</option><option>01:30</option><option>02:00</option><option>02:30</option><option>03:00</option><option>03:30</option><option>04:00</option><option>04:30</option><option>05:00</option><option>05:30</option><option>06:00</option><option>06:30</option><option>07:00</option><option>07:30</option><option>08:00</option><option>08:30</option><option>09:00</option><option>09:30</option><option>10:00</option><option>10:30</option><option>11:00</option><option>11:30</option><option>12:00</option><option>12:30</option><option>13:00</option><option>13:30</option><option>14:00</option><option>14:30</option><option>15:00</option><option>15:30</option><option>16:00</option><option>16:30</option><option>17:00</option><option>17:30</option><option>18:00</option><option>18:30</option><option>19:00</option><option>19:30</option><option>20:00</option><option>20:30</option><option>21:00</option><option>21:30</option><option>22:00</option><option>22:30</option><option>23:00</option><option>23:30</option></select></div></div>
-<p class="small">O nome puxado é só o da mãe desta criança, conferido pelo vínculo do cadastro.</p></div>
-<button onclick="salvar()">Salvar cadastro</button><p id="salvo"></p></section>
 
-<section class="card"><h2>3. PIA e relatório</h2>
-<table><tr><th>Área</th><th>Objetivo</th><th>Ação</th><th>Responsável</th><th>Prazo</th><th>Monitoramento</th></tr>
-<tr><td>Documentação</td><td>Emitir RG</td><td>Agendar posto</td><td>Assistente social</td><td>2027-01-20</td><td class="mon">Em andamento</td></tr>
-<tr><td>Vínculos</td><td>Manter vínculo familiar</td><td>Visita semanal</td><td>Equipe técnica</td><td>Contínuo</td><td class="mon">Realizada</td></tr>
-<tr><td>Saúde</td><td>Atualizar vacina</td><td>UBS de referência</td><td>Enfermagem</td><td>2027-01-15</td><td class="mon">Pendente</td></tr></table>
-<label>Texto do relatório para o fórum</label>
-<textarea id="relatorio" rows="6">A criança Maria Clara Exemplo, 7 anos, foi acolhida em 10/11/2026. A genitora Ana Paula Exemplo compareceu às visitas semanais. O adolescente segue em acompanhamento de saúde na UBS de referência.</textarea>
-<button onclick="conferir()">Conferir com IA (sem nomes)</button>
-<div id="analise"></div></section>
+<h3>Criança com deficiência?</h3>
+<select data-f="deficiencia"><option value="nao">Não</option><option value="sim">Sim</option></select>
+<div class="cond" id="condDef"><label>Local de referência do tratamento (ex.: AACD)</label><input data-f="defLocal" placeholder="Onde faz terapia/acompanhamento">
+<label><input type="checkbox" data-f="defSemLocal" style="width:auto"> Ainda sem local de referência</label>
+<p class="small">Se ainda não tem local, o cadastro segue, mas fica pendência visível de encaminhamento.</p></div>
 
-<section class="card"><h2>4. Desacolhimento</h2>
-<div class="grid"><div><label>Data do desacolhimento</label><input type="date" id="desData"></div>
-<div><label>Destino</label><select onchange="toggle('desOutro',this.value==='outro'?'sim':'nao');toggle('desEvasao',this.value==='Evadiu-se'?'sim':'nao')"><option>Reintegração familiar</option><option>Família acolhedora</option><option>Adoção</option><option>Maioridade</option><option>Evadiu-se</option><option value="outro">Outro (digitar)</option></select>
-<div class="cond" id="desOutro"><input placeholder="Digite a situação"></div>
-<div class="cond" id="desEvasao"><label>Fez boletim de ocorrência?</label>
-<select onchange="toggle('desBO',this.value)"><option value="nao">Não</option><option value="sim">Sim</option></select>
-<div class="cond" id="desBO"><label>Subir o boletim de ocorrência</label><input type="file">
-<p class="small">Se não subir agora, fica pendência visível até anexar.</p></div></div></div></div>
-<label>Haverá visita de acompanhamento à família depois?</label>
-<select id="desVisita" onchange="toggle('desVisitaBox',this.value)"><option value="nao">Não</option><option value="sim">Sim</option></select>
-<div class="cond" id="desVisitaBox"><p class="small">Documentação, vínculos e saúde ficam conclusivos; a visita pós-desacolhimento fica em andamento, com dia e horário próprios.</p></div>
-<button onclick="desacolher()">Registrar desacolhimento</button><div id="desResultado"></div></section>
-<section class="card"><h2>5. Transferência para outro abrigo</h2>
-<p class="small">Se outra unidade ligar informando que a criança foi encontrada e está lá, registre aqui.</p>
-<div class="grid"><div><label>Unidade que ligou / novo abrigo</label><input id="transUnidade" placeholder="Nome do abrigo"></div>
-<div><label>Quem informou e quando</label><input placeholder="Nome, telefone, data e hora"></div></div>
-<label>Documentos transferidos para a outra unidade</label>
-<p><label style="font-weight:400"><input type="checkbox" style="width:auto"> PIA e relatórios</label>
-<label style="font-weight:400"><input type="checkbox" style="width:auto"> Documentos pessoais (RG, certidão, cartão SUS)</label>
-<label style="font-weight:400"><input type="checkbox" style="width:auto"> Histórico de saúde e medicação</label>
-<label style="font-weight:400"><input type="checkbox" style="width:auto"> Guia/ofício de transferência</label></p>
-<p class="small">Transferência pelo sistema só entre instituições que usam o mesmo portal. Ao cadastrar a criança, se ela já foi acolhida em outra instituição do portal, o sistema avisa apenas: "esta criança já foi acolhida" — sem dizer onde nem mostrar dados. A instituição que está com a criança envia um ofício digital solicitando os documentos. A assistente social do outro abrigo recebe, lê o ofício e aprova ou não o envio. Se aprovar, os documentos seguem com data, hora e assinatura de quem aprovou.</p>
-<label>Pedido de autorização entre assistentes sociais</label>
-<select id="transAutorizada"><option value="nao">Aguardando autorização</option><option value="sim">Autorizada pela assistente social de origem</option><option value="negada">Ofício negado — criança não está na instituição solicitante</option></select>
-<p class="small">Se autorizada, os documentos e relatórios mínimos seguem pelo sistema para a outra unidade, para a equipe de lá ter informações amplas sobre a criança e tudo que foi feito no serviço. Sem autorização, nada é enviado.</p>
-<button onclick="transferir()">Registrar transferência</button><div id="transResultado"></div></section>
-<section class="card"><h2>6. Aprovação e documento final</h2>
-<p class="small">Só depois da aprovação de pessoa nomeada o sistema recoloca os nomes reais e gera o documento com logotipo e dados da instituição. Editar depois invalida a aprovação.</p>
-<button onclick="aprovar()">Aprovar esta versão</button>
-<button class="sec" onclick="gerar()">Gerar documento final</button>
-<div id="final"></div></section>
-<section class="card"><h2>7. Quem pode ver o quê</h2><p class="small">Orientador: medicação, rotina e ocorrência. Assistente social: tudo da criança dela. Coordenação: pendências e prazos. Relatório ao fórum e escuta: só equipe técnica autorizada.</p>
-<select><option>Assistente social</option><option>Orientador</option><option>Coordenação</option><option>Psicologia</option></select></section>
-<section class="card"><h2>8. Plantão e ocorrência diária</h2><div class="grid"><div><label>Tipo</label><select><option>Troca de plantão</option><option>Intercorrência de saúde</option><option>Visita não realizada</option><option>Outro (digitar)</option></select></div><div><label>Registro</label><input placeholder="O que aconteceu"></div></div></section>
-<section class="card"><h2>9. Audiência e prazo judicial</h2><div class="grid"><div><label>Data da audiência/prazo</label><input type="date"></div><div><label>Avisar antes</label><select><option>7 dias</option><option>3 dias</option><option>1 dia</option></select></div></div></section>
-<section class="card"><h2>10. Escuta da criança e proibições</h2><label>Escuta (sigilo maior, só equipe técnica)</label><textarea rows="2"></textarea>
-<label>Proibido visitar ou retirar a criança</label><input placeholder="Nome e decisão que proibiu"><div class="warn">Alerta na tela da criança e na portaria.</div></section>
-<section class="card"><h2>11. Documentos e benefício</h2><div class="grid"><div><label>Documento e validade</label><input placeholder="RG — onde está o original"></div><div><label>Benefício e renovação</label><input placeholder="BPC — renovar em"></div></div></section>
-<section class="card"><h2>12. Saída temporária</h2><div class="grid"><div><label>Destino</label><select><option>Escola</option><option>Consulta</option><option>Passeio</option><option>Outro (digitar)</option></select></div><div><label>Quem levou / quem buscou</label><input></div></div></section>
-<section class="card"><h2>13. Prestação de contas da ONG</h2><p class="small">Só números, sem expor criança: acolhidas no período, tempo médio de acolhimento, desacolhimentos por destino, visitas realizadas. Para financiador e transparência.</p></section>
-<section class="card"><h2>14. Família e árvore genealógica</h2>
-<p class="small">Cada irmão tem seu próprio PIA; a ligação entre eles é a árvore genealógica. Cada pessoa é ligada pelo parentesco: mãe, pai, avó, tio e irmãos, formando a árvore genealógica para entender quem se liga a quem.</p>
-<div class="grid"><div><label>Parentesco</label><select><option>Mãe</option><option>Pai</option><option>Avó</option><option>Avô</option><option>Tio/Tia</option><option>Irmão/Irmã</option><option>Outro (digitar)</option></select></div>
-<div><label>Nome (fictício)</label><input placeholder="Nome da pessoa"></div></div>
-<div class="grid"><div><label>Pode visitar?</label><select><option>Sim</option><option>Não</option><option>Supervisionada</option></select></div><div><label>Referência de cuidado de qual irmão</label><input placeholder="Ex.: Criança A"></div></div><p class="small">Exemplo fictício: Genitora 1 e Genitor 2 → Criança A, Irmão B, Irmã C, Irmão D, Irmã E (cinco irmãos, cada um com seu PIA, ligados na árvore). Avó e tio ligados como família extensa, com visita e contato próprios.</p></section>
-<section class="card"><h2>15. Destituição do poder familiar</h2>
-<p class="small">Aba própria para informar a destituição determinada pelo juiz. O corte na árvore é documental e jurídico, não apaga a história: o vínculo de origem fica selado, visível só à equipe técnica autorizada, e a criança passa a uma nova árvore a partir da decisão.</p>
-<div class="grid"><div><label>Data da decisão</label><input type="date"></div>
-<div><label>Sentença / processo</label><input placeholder="Número e vara"></div></div>
-<label>Transferência para outra unidade?</label><select><option>Sim, transferir</option><option>Não, permanece na casa</option><option>Aguardando decisão</option></select>
-<label>Contato com irmãos após a destituição</label><select><option>Manter contato autorizado</option><option>Sem contato por decisão judicial</option><option>Aguardando decisão</option></select>
-<p class="small">Exemplo fictício: Ana e Clara são irmãs; Clara é destituída. O PIA da Ana não muda; o da Clara registra a sentença, sela o vínculo de origem na árvore e segue para adoção, com ou sem transferência de unidade, conforme a decisão e o preparo da criança.</p></section>
-<section class="card"><h2>16. Adoção e rompimento</h2>
-<p class="small">Os pais continuam sendo os pais e responsáveis pela criança, adolescente ou jovem. O sistema não rotula a criança como "adotada" nem como "devolvida": registra a situação da família e do cuidado, e o trabalho para os pais reocuparem esse espaço — ou, quando a criança demonstra que não é o que ela quer, registra a escuta dela e a decisão com ela no centro.</p>
-<div class="grid"><div><label>Situação</label><select><option>Estágio de convivência</option><option>Adoção concluída</option><option>Rompimento após adoção</option><option>Retorno temporário à instituição</option><option>Outro (digitar)</option></select></div>
-<div><label>Data e decisão judicial</label><input placeholder="Data, vara, processo"></div></div>
-<label>Acompanhamento pós-adoção e sinais de dificuldade</label><textarea rows="2" placeholder="Visitas, escuta, apoio oferecido à família"></textarea>
-<p class="small">Antes de qualquer rompimento, garantir que os pais sejam entendidos como pais, não como "adotantes". Se, mesmo com apoio e escuta, o rompimento for o melhor judicialmente para a criança, solicita-se ao juiz e aguarda-se a decisão dele; o sistema registra pedido, fundamentos e decisão, sem antecipar o rompimento. Histórico anterior selado e preservado; novo PIA a partir do retorno, com preparo da criança.</p></section>
+<h3>Toma medicação contínua?</h3>
+<select data-f="medicacao"><option value="nao">Não</option><option value="sim">Sim</option></select>
+<div class="cond" id="condMed"><div class="grid">
+<div><label>Nome da medicação</label><input data-f="medNome"></div>
+<div><label>Dose</label><input data-f="medDose" placeholder="Ex.: 5 ml"></div>
+<div><label>Dia</label><select data-f="medDia"></select></div>
+<div><label>Horário</label><select data-f="medHora"></select></div>
+<div><label>Responsável por medicar</label><input data-f="medResp"></div>
+<div><label>Receita válida até</label><input data-f="medReceita" type="date"></div></div>
+<div id="relMed"></div></div>
+
+<h3>Visita supervisionada?</h3>
+<select data-f="visitaSup"><option value="nao">Não</option><option value="sim">Sim</option></select>
+<div class="cond" id="condVisita">
+<label>Quem visita (puxado automaticamente do cadastro desta criança)</label>
+<input id="visitaQuem" readonly>
+<div class="grid"><div><label>Dia da visita</label><select data-f="visitaDia"></select></div>
+<div><label>Horário</label><select data-f="visitaHora"></select></div>
+<div><label>Quem supervisiona</label><input data-f="visitaSupervisor"></div></div>
+<p class="small">O sistema só puxa a mãe desta criança. Nunca nome de outra família.</p></div>
+<p class="ok" id="salvoMsg">Salvo automaticamente neste navegador.</p></section>
+
+<section class="card" id="secPia"><h2>3. PIA — Plano Individual de Atendimento</h2>
+<p class="small">Edite direto na tabela. Cada irmão tem seu próprio PIA.</p>
+<div class="tablewrap"><table><thead><tr><th>Área</th><th>Objetivo</th><th>Ação</th><th>Responsável</th><th>Prazo</th><th>Monitoramento</th><th></th></tr></thead><tbody id="piaBody"></tbody></table></div>
+<button id="btnPiaAdd">+ Adicionar linha do PIA</button></section>
+
+<section class="card" id="secRelatorio"><h2>4. Relatório para o fórum / vara</h2>
+<button class="sec" id="btnGerarRel">Gerar rascunho a partir do cadastro e do PIA</button>
+<label>Texto do relatório (editável)</label><textarea class="big" id="relatorio"></textarea></section>
+
+<section class="card" id="secConferencia"><h2>5. Pseudonimização e conferência</h2>
+<p>Antes de conferir, nomes são trocados por códigos: criança vira <strong>Criança A</strong>, mãe vira <strong>Genitora 1</strong>, pai vira <strong>Genitor 2</strong>.</p>
+<div class="warn"><strong>Atenção:</strong> pseudonimizar <strong>reduz a exposição, não garante anonimato</strong>. Apelido, rua, escola ou história muito específica ainda podem identificar. Por isso você revisa o texto abaixo antes da conferência.</div>
+<button id="btnPseudo">Pseudonimizar relatório</button>
+<label>Texto pseudonimizado (revise e edite se ainda houver algo que identifique)</label>
+<textarea class="big" id="pseudo"></textarea>
+<label><input type="checkbox" id="pseudoRevisado" style="width:auto"> Revisei o texto pseudonimizado e retirei o que podia identificar</label><br>
+<button id="btnConferir" disabled>Conferir coerência</button>
+<div id="resultadoConf"></div></section>
+
+<section class="card" id="secAprovacao"><h2>6. Aprovação humana</h2>
+<p class="small">Quem aprova é uma pessoa nomeada, sobre a versão exata. Se editar depois, a aprovação cai automaticamente porque o código (hash) muda.</p>
+<label>Nome de quem aprova</label><input id="aprovador">
+<button id="btnAprovar">Aprovar esta versão</button>
+<div id="statusAprovacao"></div></section>
+
+<section class="card" id="secDoc"><h2 class="noprint">7. Documento final</h2>
+<p class="small noprint">Só libera com aprovação válida da versão atual. Use Imprimir e salve como PDF.</p>
+<button id="btnImprimir" disabled>Imprimir / salvar PDF</button>
+<div id="docFinal" style="margin-top:14px"></div></section>
+
+<section class="card" id="secDesacolhimento"><h2>8. Desacolhimento</h2>
+<div class="grid"><div><label>Data</label><input data-f="desacData" type="date"></div>
+<div><label>Destino</label><select data-f="desacDestino"><option value="">Selecione</option><option>Reintegração familiar</option><option>Família acolhedora</option><option>Adoção</option><option>Maioridade (18 anos)</option><option>Evadiu-se</option><option>Transferência para outro abrigo</option><option>Outro</option></select></div></div>
+<div class="cond" id="condEvasao"><label><input type="checkbox" data-f="boFeito" style="width:auto"> Boletim de ocorrência feito</label>
+<label>Arquivo do B.O. (nome do arquivo)</label><input data-f="boArquivo" placeholder="Ex.: bo-evasao.pdf">
+<p class="small">Sem B.O. enviado, fica pendência visível, mas o registro não trava.</p></div>
+<button class="danger" id="btnDesacolher">Registrar desacolhimento e concluir monitoramentos</button>
+<div id="statusDesac"></div></section>
+</div>
 </main>
 <script>
-let aprovadoHash=null;
-function toggle(id,v){document.getElementById(id).style.display=v==='sim'?'block':'none'}
-function puxarMae(){document.getElementById('maeVisita').textContent=document.getElementById('mae').value+' (mãe desta criança)'}
-function relatorioMed(){const nome=document.getElementById('nome').value;const med=document.getElementById('medNome').value||'(preencher medicação e dose)';const hora=document.getElementById('medDia').value+' às '+document.getElementById('medHora').value+' — '+(document.getElementById('medResp').value||'orientador do plantão');
-document.getElementById('medRelatorio').innerHTML='<strong>Relatório de medicação — para os orientadores</strong><br>Criança: '+nome+'<br>Medicação: '+med+'<br>Horários/responsável: '+hora+'<br><span class="small">Gerado automaticamente ao cadastrar a medicação e enviado à equipe de orientadores para medicar nos horários certos, com registro de cada administração.</span>'}
-function salvar(){const pend=document.getElementById('def').value==='sim'&&document.getElementById('defLocal').value.startsWith('Ainda');
-document.getElementById('salvo').innerHTML='<span class="'+(pend?'warn':'ok')+'">Cadastro fictício salvo. Código interno: Criança A; genitora: Genitora 1.'+(pend?' Pendência: providenciar local de referência do tratamento.':'')+'</span>'}
-function pseudonimizar(t){return t.split(document.getElementById('nome').value).join('Criança A').split(document.getElementById('mae').value).join('Genitora 1')}
-function conferir(){const texto=document.getElementById('relatorio').value;const anon=pseudonimizar(texto);const idade=+document.getElementById('idade').value;const alertas=[];
-if(idade<12&&/adolescente/i.test(texto))alertas.push('Texto diz “adolescente”, mas a idade cadastrada é de criança ('+idade+' anos).');
-if(!/visita/i.test(texto))alertas.push('Relatório não menciona as visitas registradas no PIA.');
-document.getElementById('analise').innerHTML='<div class="warn"><strong>Texto enviado à IA (pseudonimizado):</strong><p>'+anon+'</p><strong>Apontamentos:</strong><ul>'+(alertas.length?alertas.map(a=>'<li>'+a+'</li>').join(''):'<li>Nenhuma incoerência encontrada nesta conferência.</li>')+'</ul></div>'}
-async function hash(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,16)}
-async function aprovar(){aprovadoHash=await hash(document.getElementById('relatorio').value);
-document.getElementById('final').innerHTML='<div class="ok">Versão aprovada por Elizeu (profissional fictício de demonstração), hash '+aprovadoHash+', '+new Date().toLocaleString('pt-BR')+'.</div>'}
-async function gerar(){const h=await hash(document.getElementById('relatorio').value);
-if(!aprovadoHash||h!==aprovadoHash){document.getElementById('final').innerHTML='<div class="warn">Documento não gerado: aprove a versão exata primeiro. Se editou depois de aprovar, a aprovação caiu.</div>';return}
-document.getElementById('final').innerHTML='<div class="ok"><strong>SAICA Girassol (instituição fictícia)</strong><br><br>'+document.getElementById('relatorio').value+'<br><br>Assinatura do profissional responsável — documento de demonstração, sem dados reais.</div>'}
-function desacolher(){const visita=document.getElementById('desVisita').value==='sim';document.querySelectorAll('.mon').forEach(c=>c.textContent='Conclusivo');
-document.getElementById('desResultado').innerHTML='<div class="ok">Desacolhimento registrado em '+(document.getElementById('desData').value||'(data)')+'. Monitoramentos de documentação, vínculos e saúde: <strong>conclusivos</strong>.'+(visita?' Visita de acompanhamento à família: <strong>em andamento</strong>.':' Sem visita posterior: tudo finalizado.')+'</div>'}
-function transferir(){const u=document.getElementById('transUnidade').value||'(unidade informada)';
-const sel=document.getElementById('transAutorizada').value;const aut=sel==='sim';if(sel==='negada'){document.getElementById('transResultado').innerHTML='<div class="warn">Ofício negado: a criança não está em poder da instituição solicitante. Registrada tratativa interna de solicitação indevida, com data, hora e assinatura de quem negou. Nenhum documento enviado.</div>';return}document.getElementById('transResultado').innerHTML='<div class="ok">Transferência registrada: criança localizada em '+u+'. '+(aut?'Transferência autorizada: documentos e relatórios mínimos enviados pelo sistema à outra unidade, com o histórico do que foi feito no serviço.':'Sem autorização: nenhum documento enviado pelo sistema; ficam as pendências marcadas.')+'</div>'}
-puxarMae();
+const KEY='acolhe-mvp-v1';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+function exemplo(){return {id:uid(),nome:'Maria Clara Exemplo',nascimento:'2019-05-10',sexo:'Feminino',acolhimento:'2026-11-02',mae:'Ana Paula Exemplo',pai:'',motivo:'Negligência',escola:'Escola Municipal Exemplo',ubs:'UBS Exemplo',cras:'CRAS Exemplo',vara:'Vara da Infância Exemplo',irmaos:'',deficiencia:'nao',defLocal:'',defSemLocal:false,medicacao:'sim',medNome:'Medicação Exemplo',medDose:'5 ml',medDia:'Todos os dias',medHora:'08:00',medResp:'Orientador de plantão',medReceita:'2027-02-01',visitaSup:'sim',visitaDia:'Quarta-feira',visitaHora:'14:00',visitaSupervisor:'Equipe técnica',desacData:'',desacDestino:'',boFeito:false,boArquivo:'',desacolhida:false,
+pia:[{area:'Documentação',objetivo:'Regularizar RG',acao:'Agendar e acompanhar emissão',responsavel:'Assistente social',prazo:'2027-01-20',monitoramento:'Em andamento'},
+{area:'Vínculos familiares',objetivo:'Fortalecer vínculo com a mãe',acao:'Visita supervisionada semanal',responsavel:'Equipe técnica',prazo:'2027-03-01',monitoramento:'Em andamento'},
+{area:'Saúde',objetivo:'Manter acompanhamento na UBS',acao:'Consulta e vacinação em dia',responsavel:'Orientador',prazo:'2027-02-10',monitoramento:'Em andamento'},
+{area:'Educação',objetivo:'Frequência escolar regular',acao:'Acompanhar matrícula e presença',responsavel:'Educador social',prazo:'2027-06-30',monitoramento:'Em andamento'}],
+relatorio:'',aprovacao:null};}
+let state;
+try{state=JSON.parse(localStorage.getItem(KEY))}catch(e){state=null}
+if(!state||!state.children){const c=exemplo();state={user:null,children:[c],selectedId:c.id}}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));const m=$('#salvoMsg');if(m)m.textContent='Salvo automaticamente neste navegador às '+new Date().toLocaleTimeString('pt-BR')+'.'}
+function child(){return state.children.find(c=>c.id===state.selectedId)||state.children[0]}
+function idade(c){if(!c.nascimento)return null;const n=new Date(c.nascimento+'T12:00'),h=new Date();let i=h.getFullYear()-n.getFullYear();if(h<new Date(h.getFullYear(),n.getMonth(),n.getDate()))i--;return i}
+function esc(s){return String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+// selects dia/hora
+const dias=['Todos os dias','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado','Domingo'];
+const horas=[];for(let h=0;h<24;h++){horas.push(String(h).padStart(2,'0')+':00');horas.push(String(h).padStart(2,'0')+':30')}
+$$('select[data-f$="Dia"]').forEach(s=>s.innerHTML=dias.map(d=>`<option>${d}</option>`).join(''));
+$$('select[data-f$="Hora"]').forEach(s=>s.innerHTML=horas.map(d=>`<option>${d}</option>`).join(''));
+
+function renderAll(){renderUser();renderLista();renderCadastro();renderPia();renderRelatorio();renderAprovacao();renderDoc();renderDesac()}
+function renderUser(){const logado=!!state.user;$('#secLogin').classList.toggle('hidden',logado);$('#app').classList.toggle('hidden',!logado);$('#userBox').classList.toggle('hidden',!logado);if(logado)$('#userName').textContent=state.user.nome+' — '+state.user.funcao}
+function renderLista(){$('#listaCriancas').innerHTML=state.children.map(c=>`<button class="childbtn ${c.id===state.selectedId?'sel':''}" data-id="${c.id}">${esc(c.nome)||'(sem nome)'} — ${idade(c)??'?'} anos ${c.desacolhida?'· desacolhida':''}</button>`).join('');
+$$('#listaCriancas .childbtn').forEach(b=>b.onclick=()=>{state.selectedId=b.dataset.id;save();renderAll()})}
+function renderCadastro(){const c=child();if(!c)return;
+$$('[data-f]').forEach(el=>{const f=el.dataset.f;if(el.type==='checkbox')el.checked=!!c[f];else el.value=c[f]??''});
+$('#condDef').classList.toggle('on',c.deficiencia==='sim');
+$('#condMed').classList.toggle('on',c.medicacao==='sim');
+$('#condVisita').classList.toggle('on',c.visitaSup==='sim');
+$('#condEvasao').classList.toggle('on',c.desacDestino==='Evadiu-se');
+$('#visitaQuem').value=c.mae||'(cadastre o nome da mãe acima)';
+const p=[];
+if(c.deficiencia==='sim'&&(c.defSemLocal||!c.defLocal))p.push('Criança com deficiência ainda sem local de referência — encaminhar.');
+if(c.medicacao==='sim'&&!c.medNome)p.push('Medicação marcada, mas sem nome da medicação.');
+if(c.visitaSup==='sim'&&!c.mae)p.push('Visita supervisionada sem nome da mãe no cadastro.');
+if(c.desacDestino==='Evadiu-se'&&!c.boArquivo)p.push('Evasão sem B.O. enviado.');
+$('#pendencias').innerHTML=p.length?'<div class="warn"><strong>Pendências:</strong><ul>'+p.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul></div>':'<div class="ok">Sem pendências de cadastro.</div>';
+$('#relMed').innerHTML=c.medicacao==='sim'?`<h3>Relatório de medicação (para orientadores)</h3><div class="tablewrap"><table><tr><th>Criança</th><th>Medicação</th><th>Dia</th><th>Horário</th><th>Responsável</th></tr><tr><td>${esc(c.nome)}</td><td>${esc(c.medNome)} ${esc(c.medDose)}</td><td>${esc(c.medDia)}</td><td>${esc(c.medHora)}</td><td>${esc(c.medResp)}</td></tr></table></div><p class="small">Registrar cada administração no plantão.</p>`:'';
+}
+function renderPia(){const c=child();const areas=['Documentação','Vínculos familiares','Saúde','Educação','Lazer e autonomia','Bem-estar psicoafetivo','Relatórios ao fórum','Outro'];
+const mon=['Em andamento','Conclusivo','Aguardando','Reavaliar prazo'];
+$('#piaBody').innerHTML=c.pia.map((r,i)=>`<tr>
+<td><select data-pia="${i}" data-k="area">${areas.map(a=>`<option ${a===r.area?'selected':''}>${a}</option>`).join('')}</select></td>
+<td><textarea data-pia="${i}" data-k="objetivo">${esc(r.objetivo)}</textarea></td>
+<td><textarea data-pia="${i}" data-k="acao">${esc(r.acao)}</textarea></td>
+<td><input data-pia="${i}" data-k="responsavel" value="${esc(r.responsavel)}"></td>
+<td><input type="date" data-pia="${i}" data-k="prazo" value="${esc(r.prazo)}"></td>
+<td><select data-pia="${i}" data-k="monitoramento">${mon.map(a=>`<option ${a===r.monitoramento?'selected':''}>${a}</option>`).join('')}</select></td>
+<td><button class="sec" data-del="${i}">Excluir</button></td></tr>`).join('');
+$$('[data-pia]').forEach(el=>el.oninput=()=>{c.pia[+el.dataset.pia][el.dataset.k]=el.value;save();renderAprovacao();renderDoc()});
+$$('[data-del]').forEach(b=>b.onclick=()=>{c.pia.splice(+b.dataset.del,1);save();renderPia();renderAprovacao();renderDoc()});
+}
+function renderRelatorio(){$('#relatorio').value=child().relatorio||''}
+async function hashVersao(c){const base=JSON.stringify({nome:c.nome,nascimento:c.nascimento,mae:c.mae,pia:c.pia,relatorio:c.relatorio});
+const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(base));
+return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('')}
+async function aprovacaoValida(c){if(!c.aprovacao)return false;return (await hashVersao(c))===c.aprovacao.hash}
+async function renderAprovacao(){const c=child();const box=$('#statusAprovacao');
+if(!c.aprovacao){box.innerHTML='<div class="warn">Ainda sem aprovação. Documento final bloqueado.</div>';$('#btnImprimir').disabled=true;return}
+const ok=await aprovacaoValida(c);
+box.innerHTML=ok?`<div class="ok">Aprovado por <strong>${esc(c.aprovacao.aprovador)}</strong> em ${esc(c.aprovacao.quando)}.<br>Código da versão (hash): <code>${c.aprovacao.hash.slice(0,16)}…</code></div>`
+:`<div class="bad"><strong>Aprovação invalidada:</strong> o texto mudou depois da aprovação de ${esc(c.aprovacao.aprovador)}. Aprove de novo a versão atual.</div>`;
+$('#btnImprimir').disabled=!ok;renderDoc(ok)}
+function renderDoc(ok){const c=child();const i=idade(c);
+$('#docFinal').innerHTML=`<div class="inst"><strong>SAICA Girassol (instituição fictícia)</strong><br><span class="small">Relatório de acompanhamento — documento de protótipo com dados fictícios</span></div>
+<h2>Relatório ao ${esc(c.vara)||'fórum/vara'}</h2>
+<p><strong>Criança:</strong> ${esc(c.nome)}${i!==null?', '+i+' anos':''}<br><strong>Mãe:</strong> ${esc(c.mae)||'—'}<br><strong>Acolhimento:</strong> ${esc(c.acolhimento)||'—'} — ${esc(c.motivo)||'—'}</p>
+<p>${esc(c.relatorio).replace(/\n/g,'<br>')||'<em>Relatório ainda não escrito.</em>'}</p>
+<h3>PIA resumido</h3><div class="tablewrap"><table><tr><th>Área</th><th>Objetivo</th><th>Prazo</th><th>Monitoramento</th></tr>
+${c.pia.map(r=>`<tr><td>${esc(r.area)}</td><td>${esc(r.objetivo)}</td><td>${esc(r.prazo)}</td><td>${esc(r.monitoramento)}</td></tr>`).join('')}</table></div>
+<p style="margin-top:26px">${c.aprovacao&&ok?'Aprovado por <strong>'+esc(c.aprovacao.aprovador)+'</strong> em '+esc(c.aprovacao.quando)+' · código '+c.aprovacao.hash.slice(0,16)+'…':'<em>Sem aprovação válida — não enviar.</em>'}</p>
+<p style="margin-top:36px">Assinatura: ___________________________________</p>`}
+function renderDesac(){const c=child();$('#statusDesac').innerHTML=c.desacolhida?`<div class="ok">Desacolhimento registrado: ${esc(c.desacDestino)} em ${esc(c.desacData)}. Monitoramentos do PIA conclusivos.</div>`:''}
+
+// eventos
+$('#btnLogin').onclick=()=>{const nome=$('#loginNome').value.trim();if(!nome){alert('Coloque seu nome para entrar.');return}
+state.user={nome,funcao:$('#loginFuncao').value};$('#aprovador').value=nome;save();renderAll()};
+$('#btnLogout').onclick=()=>{state.user=null;save();renderAll()};
+$('#btnNova').onclick=()=>{const c=exemplo();Object.assign(c,{nome:'',nascimento:'',mae:'',pai:'',escola:'',vara:'',irmaos:'',medicacao:'nao',medNome:'',visitaSup:'nao',relatorio:'',pia:[{area:'Documentação',objetivo:'',acao:'',responsavel:'',prazo:'',monitoramento:'Em andamento'}]});state.children.push(c);state.selectedId=c.id;save();renderAll();location.hash='#secCadastro'};
+$('#btnExemplo').onclick=()=>{if(confirm('Restaurar o exemplo fictício? Isso apaga o que está salvo neste navegador.')){const c=exemplo();state.children=[c];state.selectedId=c.id;save();renderAll()}};
+$$('[data-f]').forEach(el=>el.addEventListener('input',()=>{const c=child();c[el.dataset.f]=el.type==='checkbox'?el.checked:el.value;save();renderLista();renderCadastro();renderAprovacao()}));
+$('#btnPiaAdd').onclick=()=>{child().pia.push({area:'Outro',objetivo:'',acao:'',responsavel:'',prazo:'',monitoramento:'Em andamento'});save();renderPia();renderAprovacao()};
+$('#relatorio').addEventListener('input',e=>{child().relatorio=e.target.value;save();renderAprovacao()});
+$('#btnGerarRel').onclick=()=>{const c=child();const i=idade(c);
+c.relatorio=`A criança ${c.nome}${i!==null?', de '+i+' anos,':''} encontra-se acolhida desde ${c.acolhimento||'(data)'} por motivo de ${(c.motivo||'').toLowerCase()||'(motivo)'}. `+
+`A genitora, ${c.mae||'(nome da mãe)'}, participa das visitas${c.visitaSup==='sim'?' supervisionadas às '+c.visitaDia.toLowerCase()+' às '+c.visitaHora:''}. `+
+`Na saúde, é acompanhada pela ${c.ubs||'UBS de referência'}${c.medicacao==='sim'?' e faz uso de '+c.medNome+' '+c.medDose+', '+c.medDia.toLowerCase()+' às '+c.medHora:''}. `+
+`Na educação, frequenta ${c.escola||'(escola)'}. O PIA segue em execução nas áreas de ${[...new Set(c.pia.map(r=>r.area.toLowerCase()))].join(', ')}. `+
+`Solicitamos a apreciação deste relatório pela vara competente.`;
+save();renderRelatorio();renderAprovacao();alert('Rascunho gerado. Revise o texto antes de conferir.')};
+function pseudonimizar(texto,c){let t=texto||'';
+const troca=(valor,codigo)=>{if(valor&&valor.trim().length>2)t=t.split(valor.trim()).join(codigo);
+if(valor){const primeiro=valor.trim().split(/\s+/)[0];if(primeiro.length>2)t=t.replace(new RegExp('\\b'+primeiro.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','gi'),codigo)}};
+troca(c.nome,'Criança A');troca(c.mae,'Genitora 1');troca(c.pai,'Genitor 2');
+troca(c.escola,'Escola X');troca(c.ubs,'UBS de referência');troca(c.cras,'CRAS de referência');troca(c.vara,'Vara competente');
+return t}
+$('#btnPseudo').onclick=()=>{const c=child();$('#pseudo').value=pseudonimizar(c.relatorio,c);$('#pseudoRevisado').checked=false;$('#btnConferir').disabled=true;$('#resultadoConf').innerHTML='<div class="warn">Revise o texto pseudonimizado acima. Só depois marque a revisão e confira.</div>'};
+$('#pseudoRevisado').onchange=e=>{$('#btnConferir').disabled=!e.target.checked};
+$('#btnConferir').onclick=()=>{const c=child();const achados=[];const i=idade(c);const texto=($('#pseudo').value+' '+c.relatorio).toLowerCase();
+if(!c.nome)achados.push('Cadastro sem nome da criança.');
+if(!c.nascimento)achados.push('Cadastro sem data de nascimento — idade não confere.');
+if(i!==null&&i<12&&/adolescente/.test(texto))achados.push(`O texto chama de "adolescente", mas a criança tem ${i} anos.`);
+if(i!==null&&i>=12&&/\bcriança pequena\b|\bbebê\b/.test(texto))achados.push(`O texto fala em criança pequena/bebê, mas a idade é ${i} anos.`);
+if(!c.relatorio.trim())achados.push('Relatório vazio.');
+[c.nome,c.mae,c.pai].forEach(n=>{if(n&&n.trim().length>2&&$('#pseudo').value.toLowerCase().includes(n.trim().toLowerCase()))achados.push('O texto pseudonimizado ainda contém um nome real: revise antes de qualquer envio.')});
+const hoje=new Date();hoje.setHours(0,0,0,0);
+c.pia.forEach((r,idx)=>{const n=idx+1;
+if(!r.objetivo.trim())achados.push(`PIA linha ${n} (${r.area}): objetivo vazio.`);
+if(!r.acao.trim())achados.push(`PIA linha ${n} (${r.area}): ação vazia.`);
+if(!r.responsavel.trim())achados.push(`PIA linha ${n} (${r.area}): sem responsável.`);
+if(!r.prazo)achados.push(`PIA linha ${n} (${r.area}): sem prazo.`);
+else{const p=new Date(r.prazo+'T12:00');if(isNaN(p))achados.push(`PIA linha ${n}: prazo inválido.`);
+else if(p<hoje&&r.monitoramento==='Em andamento')achados.push(`PIA linha ${n} (${r.area}): prazo vencido (${r.prazo}) e monitoramento ainda "Em andamento".`);
+else if(p>hoje&&r.monitoramento==='Conclusivo'&&!c.desacolhida)achados.push(`PIA linha ${n} (${r.area}): monitoramento "Conclusivo" com prazo futuro (${r.prazo}) — conferir.`)}
+if(c.acolhimento&&r.prazo&&r.prazo<c.acolhimento)achados.push(`PIA linha ${n}: prazo anterior à data do acolhimento.`)});
+if(c.deficiencia==='sim'&&(c.defSemLocal||!c.defLocal))achados.push('Deficiência sem local de referência: pendência de encaminhamento.');
+$('#resultadoConf').innerHTML=achados.length?'<div class="bad"><strong>Conferência encontrou '+achados.length+' ponto(s):</strong><ul>'+achados.map(a=>`<li>${esc(a)}</li>`).join('')+'</ul><p class="small">A conferência aponta; quem corrige e decide é o profissional.</p></div>'
+:'<div class="ok"><strong>Nenhuma incompatibilidade simples encontrada</strong> (idade, prazos e campos vazios). Isso não garante que o relatório está correto — a leitura humana continua obrigatória.</div>'};
+$('#btnAprovar').onclick=async()=>{const c=child();const aprovador=$('#aprovador').value.trim();
+if(!aprovador){alert('Coloque o nome de quem aprova.');return}
+if(!c.relatorio.trim()){alert('Escreva o relatório antes de aprovar.');return}
+c.aprovacao={aprovador,quando:new Date().toLocaleString('pt-BR'),hash:await hashVersao(c)};save();renderAprovacao();alert('Versão aprovada por '+aprovador+'. Se editar, a aprovação cai.')};
+$('#btnImprimir').onclick=async()=>{if(await aprovacaoValida(child()))window.print();else alert('Documento bloqueado: aprovação inválida ou ausente.')};
+$('#btnDesacolher').onclick=()=>{const c=child();
+if(!c.desacData||!c.desacDestino){alert('Coloque data e destino do desacolhimento.');return}
+c.desacolhida=true;c.pia.forEach(r=>r.monitoramento='Conclusivo');save();renderPia();renderDesac();renderCadastro();renderAprovacao();
+alert('Desacolhimento registrado. Todos os monitoramentos do PIA ficaram conclusivos.')};
+if(state.user)$('#aprovador').value=state.user.nome;
+renderAll();
 </script></body></html>
