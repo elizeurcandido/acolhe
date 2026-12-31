@@ -101,7 +101,7 @@ nav.steps{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}nav.steps a{backgrou
 <div class="tablewrap"><table><thead><tr><th>Área</th><th>Objetivo</th><th>Ação</th><th>Responsável</th><th>Prazo</th><th>Monitoramento</th><th></th></tr></thead><tbody id="piaBody"></tbody></table></div>
 <button id="btnPiaAdd">+ Adicionar linha do PIA</button></section>
 
-<section class="card fechado" id="secPiaCompleto"><h2>PIA completo preenchido (exemplo)</h2><p class="small">Documento grandão do PIA, com todas as áreas, igual ao modelo que você mostrou.</p><div id="piaCompleto"></div><button id="btnBaixarPia">Ver PIA completo</button></section>
+<section class="card fechado" id="secPiaCompleto"><h2>PIA completo preenchido (exemplo)</h2><p class="small">Documento grandão do PIA, com todas as áreas, igual ao modelo que você mostrou.</p><button id="btnBaixarPia">Abrir documento do PIA</button><div id="piaCompleto" style="display:none"></div></section>
 <section class="card fechado" id="secRelatorio"><h2>4. Relatório para o fórum / vara</h2>
 <button class="sec" id="btnGerarRel">Gerar rascunho a partir do cadastro e do PIA</button>
 <label>Texto do relatório (editável)</label><textarea class="big" id="relatorio"></textarea></section>
@@ -228,7 +228,7 @@ $('#btnLogin').onclick=()=>{const nome=$('#loginNome').value.trim();if(!nome){al
 state.user={nome,funcao:$('#loginFuncao').value};$('#aprovador').value=nome;save();renderAll()};
 $('#btnBaixarMed').onclick=()=>{const c=child();const html='<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><title>Medicação - '+esc(c.nome)+'</title><body style="font-family:Arial;padding:24px"><h1>Documento do orientador — medicação</h1>'+$('#relMedDoc').innerHTML+'<p>Assinatura do orientador: ___________________________________</p></body></html>';const u=URL.createObjectURL(new Blob([html],{type:'text/html'}));window.open(u,'_blank')};
 $('#btnImprimir').onclick=()=>{const html='<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><title>Relatório final</title><body style="font-family:Arial;padding:28px;line-height:1.55">'+$('#docFinal').innerHTML+'</body></html>';const u=URL.createObjectURL(new Blob([html],{type:'text/html'}));window.open(u,'_blank')};
-$('#btnBaixarPia').onclick=()=>{document.querySelector('#piaCompleto').scrollIntoView({behavior:'smooth'})};
+$('#btnBaixarPia').onclick=()=>{const d=document.querySelector('#piaCompleto');d.style.display=d.style.display==='none'?'block':'none'};
 $('#btnLogout').onclick=()=>{state.user=null;save();renderAll()};
 $('#btnNova').onclick=()=>{document.querySelectorAll('.fechado').forEach(sec=>sec.classList.remove('fechado'));const c=exemplo();Object.assign(c,{nome:'',nascimento:'',mae:'',pai:'',escola:'',vara:'',irmaos:'',medicacao:'nao',acolhimento:'',sexo:'',ubs:'',cras:'',motivo:'',medNome:'',visitaSup:'nao',relatorio:'',pia:[{area:'Documentação',objetivo:'',acao:'',responsavel:'',prazo:'',monitoramento:'Em andamento'}]});state.children.push(c);state.selectedId=c.id;save();renderAll();location.hash='#secCadastro'};
 $('#btnExemplo').onclick=()=>{if(confirm('Restaurar o exemplo fictício? Isso apaga o que está salvo neste navegador.')){const c=exemplo();state.children=[c];state.selectedId=c.id;save();renderAll()}};
