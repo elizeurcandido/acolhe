@@ -95,7 +95,7 @@ nav.steps{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}nav.steps a{backgrou
 <p class="small">O sistema só puxa a mãe desta criança. Nunca nome de outra família.</p></div>
 <p class="ok" id="salvoMsg">Salvo automaticamente neste navegador.</p></section>
 
-<section class="card" id="secMedOrientador"><h2>Documento do orientador — medicação</h2><p class="small">É este documento que o orientador recebe para medicar a criança no plantão.</p><div id="relMedDoc"></div><button onclick="window.print()">Imprimir documento do orientador</button></section>
+<section class="card" id="secMedOrientador"><h2>Documento do orientador — medicação</h2><p class="small">É este documento que o orientador recebe para medicar a criança no plantão.</p><div id="relMedDoc"></div><button id="btnBaixarMed">Baixar documento do orientador</button></section>
 <section class="card" id="secPia"><h2>3. PIA — Plano Individual de Atendimento</h2>
 <p class="small">Edite direto na tabela. Cada irmão tem seu próprio PIA.</p>
 <div class="tablewrap"><table><thead><tr><th>Área</th><th>Objetivo</th><th>Ação</th><th>Responsável</th><th>Prazo</th><th>Monitoramento</th><th></th></tr></thead><tbody id="piaBody"></tbody></table></div>
@@ -217,6 +217,7 @@ function renderDesac(){const c=child();$('#statusDesac').innerHTML=c.desacolhida
 // eventos
 $('#btnLogin').onclick=()=>{const nome=$('#loginNome').value.trim();if(!nome){alert('Coloque seu nome para entrar.');return}
 state.user={nome,funcao:$('#loginFuncao').value};$('#aprovador').value=nome;save();renderAll()};
+$('#btnBaixarMed').onclick=()=>{const c=child();const html='<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><title>Medicação - '+esc(c.nome)+'</title><body style="font-family:Arial;padding:24px"><h1>Documento do orientador — medicação</h1>'+$('#relMedDoc').innerHTML+'<p>Assinatura do orientador: ___________________________________</p></body></html>';const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='medicacao-orientador.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
 $('#btnLogout').onclick=()=>{state.user=null;save();renderAll()};
 $('#btnNova').onclick=()=>{const c=exemplo();Object.assign(c,{nome:'',nascimento:'',mae:'',pai:'João Amorim Exemplo',escola:'',vara:'',irmaos:'',medicacao:'nao',medNome:'',visitaSup:'nao',relatorio:'',pia:[{area:'Documentação',objetivo:'',acao:'',responsavel:'',prazo:'',monitoramento:'Em andamento'}]});state.children.push(c);state.selectedId=c.id;save();renderAll();location.hash='#secCadastro'};
 $('#btnExemplo').onclick=()=>{if(confirm('Restaurar o exemplo fictício? Isso apaga o que está salvo neste navegador.')){const c=exemplo();state.children=[c];state.selectedId=c.id;save();renderAll()}};
