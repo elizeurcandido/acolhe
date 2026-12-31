@@ -136,14 +136,15 @@ nav.steps{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}nav.steps a{backgrou
 </div>
 </main>
 <script>
-const KEY='acolhe-mvp-v1';
+const KEY='acolhe-mvp-v2';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-function exemplo(){return {id:uid(),nome:'Maria Clara Exemplo',nascimento:'2019-05-10',sexo:'Feminino',acolhimento:'2026-11-02',mae:'Ana Paula Exemplo',pai:'',motivo:'Negligência',escola:'Escola Municipal Exemplo',ubs:'UBS Exemplo',cras:'CRAS Exemplo',vara:'Vara da Infância Exemplo',irmaos:'',deficiencia:'nao',defLocal:'',defSemLocal:false,medicacao:'sim',medNome:'Medicação Exemplo',medDose:'5 ml',medDia:'Todos os dias',medHora:'08:00',medResp:'Orientador de plantão',medReceita:'2027-02-01',visitaSup:'sim',visitaDia:'Quarta-feira',visitaHora:'14:00',visitaSupervisor:'Equipe técnica',desacData:'',desacDestino:'',boFeito:false,boArquivo:'',desacolhida:false,
-pia:[{area:'Documentação',objetivo:'Regularizar RG',acao:'Agendar e acompanhar emissão',responsavel:'Assistente social',prazo:'2027-01-20',monitoramento:'Em andamento'},
-{area:'Vínculos familiares',objetivo:'Fortalecer vínculo com a mãe',acao:'Visita supervisionada semanal',responsavel:'Equipe técnica',prazo:'2027-03-01',monitoramento:'Em andamento'},
-{area:'Saúde',objetivo:'Manter acompanhamento na UBS',acao:'Consulta e vacinação em dia',responsavel:'Orientador',prazo:'2027-02-10',monitoramento:'Em andamento'},
-{area:'Educação',objetivo:'Frequência escolar regular',acao:'Acompanhar matrícula e presença',responsavel:'Educador social',prazo:'2027-06-30',monitoramento:'Em andamento'}],
+function exemplo(){return {id:uid(),nome:'Maria Clara Exemplo',nascimento:'2019-05-10',sexo:'Feminino',acolhimento:'2026-11-02',mae:'Ana Paula Exemplo',pai:'',motivo:'Violência doméstica',escola:'Escola Municipal Exemplo',ubs:'UBS Exemplo',cras:'CRAS Exemplo',vara:'Vara da Infância Exemplo',irmaos:'',deficiencia:'nao',defLocal:'',defSemLocal:false,medicacao:'sim',medNome:'Quetiapina e Aristab (exemplo fictício)',medDose:'de 8 em 8 horas',medDia:'Todos os dias',medHora:'08:00',medResp:'Orientador de plantão',medReceita:'2027-02-01',visitaSup:'nao',visitaDia:'Quarta-feira',visitaHora:'14:00',visitaSupervisor:'Equipe técnica',desacData:'',desacDestino:'',boFeito:false,boArquivo:'',desacolhida:false,
+pia:[{area:'Documentação',objetivo:'Tirar o RG',acao:'Agendar e acompanhar a emissão do RG',responsavel:'Assistente social',prazo:'2027-01-20',monitoramento:'Em andamento'},
+{area:'Saúde',objetivo:'Passar no posto de saúde',acao:'Consulta na UBS de referência e vacinação em dia',responsavel:'Equipe técnica',prazo:'2027-01-15',monitoramento:'Em andamento'},
+{area:'Bem-estar psicoafetivo',objetivo:'Atendimento no SPVV por questão de violência',acao:'Encaminhar e acompanhar atendimento no SPVV; sem visita por um tempo',responsavel:'Psicólogo(a)',prazo:'2027-02-01',monitoramento:'Em andamento'},
+{area:'Educação',objetivo:'Escola próxima',acao:'Matricular em escola próxima e acompanhar frequência',responsavel:'Educador social',prazo:'2027-02-10',monitoramento:'Em andamento'},
+{area:'Lazer e autonomia',objetivo:'CCA após a escola',acao:'Ver vaga em CCA para permanecer após as aulas',responsavel:'Educador social',prazo:'2027-03-01',monitoramento:'Em andamento'}],
 relatorio:'',aprovacao:null};}
 let state;
 try{state=JSON.parse(localStorage.getItem(KEY))}catch(e){state=null}
