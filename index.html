@@ -178,8 +178,8 @@ if(c.medicacao==='sim'&&!c.medNome)p.push('Medicação marcada, mas sem nome da 
 if(c.visitaSup==='sim'&&!c.mae)p.push('Visita supervisionada sem nome da mãe no cadastro.');
 if(c.desacDestino==='Evadiu-se'&&!c.boArquivo)p.push('Evasão sem B.O. enviado.');
 $('#pendencias').innerHTML=p.length?'<div class="warn"><strong>Pendências:</strong><ul>'+p.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul></div>':'<div class="ok">Sem pendências de cadastro.</div>';
-const _linhas=Array.from({length:31},(_,i)=>`<tr><td>${i+1}</td><td>06:00 / 14:00 / 22:00</td><td>☐ Dado &nbsp; ☐ Recusa</td><td></td><td></td><td></td></tr>`).join('');
-const _medHtml=c.medicacao==='sim'?`<h3>Ficha de medicação do orientador (uma folha por mês)</h3>
+const _linhas=Array.from({length:new Date(new Date().getFullYear(),new Date().getMonth()+1,0).getDate()},(_,i)=>`<tr><td>${i+1}</td><td>06:00 / 14:00 / 22:00</td><td>☐ Dado &nbsp; ☐ Recusa</td><td></td><td></td><td></td></tr>`).join('');
+const _medHtml=c.medicacao==='sim'?`<h3>Ficha de medicação do orientador — ${new Date().toLocaleDateString('pt-BR',{month:'long',year:'numeric'})}</h3>
 <p><strong>Criança:</strong> ${esc(c.nome)} &nbsp; <strong>Medicação:</strong> ${esc(c.medNome)} ${esc(c.medDose)} &nbsp; <strong>Responsável:</strong> ${esc(c.medResp)}</p>
 <p class="small">A cada dose, o orientador marca se foi dado ou se houve recusa, coloca o horário real e assina. Não imprime de novo a cada remédio: usa a mesma folha o mês inteiro.</p>
 <div class="tablewrap"><table><tr><th>Dia</th><th>Horários previstos (8 em 8h)</th><th>Dado / Recusa</th><th>Horário real</th><th>Assinatura do orientador</th><th>Observação</th></tr>${_linhas}</table></div>`
