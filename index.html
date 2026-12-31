@@ -136,10 +136,10 @@ nav.steps{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}nav.steps a{backgrou
 </div>
 </main>
 <script>
-const KEY='acolhe-mvp-v2';
+const KEY='acolhe-mvp-v3';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-function exemplo(){return {id:uid(),nome:'Maria Clara Exemplo',nascimento:'2019-05-10',sexo:'Feminino',acolhimento:'2026-11-02',mae:'Ana Paula Exemplo',pai:'',motivo:'Violência doméstica',escola:'Escola Municipal Exemplo',ubs:'UBS Exemplo',cras:'CRAS Exemplo',vara:'Vara da Infância Exemplo',irmaos:'',deficiencia:'nao',defLocal:'',defSemLocal:false,medicacao:'sim',medNome:'Quetiapina e Aristab (exemplo fictício)',medDose:'de 8 em 8 horas',medDia:'Todos os dias',medHora:'08:00',medResp:'Orientador de plantão',medReceita:'2027-02-01',visitaSup:'nao',visitaDia:'Quarta-feira',visitaHora:'14:00',visitaSupervisor:'Equipe técnica',desacData:'',desacDestino:'',boFeito:false,boArquivo:'',desacolhida:false,
+function exemplo(){return {id:uid(),nome:'Maria Clara Exemplo',nascimento:'2019-05-10',sexo:'Feminino',acolhimento:'2026-11-02',mae:'Ana Paula Exemplo',pai:'João Exemplo',motivo:'Violência doméstica',escola:'Escola Municipal Exemplo',ubs:'UBS Exemplo',cras:'CRAS Exemplo',vara:'Vara da Infância Exemplo',irmaos:'',deficiencia:'nao',defLocal:'',defSemLocal:false,medicacao:'sim',medNome:'Quetiapina e Aristab (exemplo fictício)',medDose:'de 8 em 8 horas',medDia:'Todos os dias',medHora:'08:00',medResp:'Orientador de plantão',medReceita:'2027-02-01',visitaSup:'nao',visitaDia:'Quarta-feira',visitaHora:'14:00',visitaSupervisor:'Equipe técnica',desacData:'',desacDestino:'',boFeito:false,boArquivo:'',desacolhida:false,
 pia:[{area:'Documentação',objetivo:'Tirar o RG',acao:'Agendar e acompanhar a emissão do RG',responsavel:'Assistente social',prazo:'2027-01-20',monitoramento:'Em andamento'},
 {area:'Saúde',objetivo:'Passar no posto de saúde',acao:'Consulta na UBS de referência e vacinação em dia',responsavel:'Equipe técnica',prazo:'2027-01-15',monitoramento:'Em andamento'},
 {area:'Bem-estar psicoafetivo',objetivo:'Atendimento no SPVV por questão de violência',acao:'Encaminhar e acompanhar atendimento no SPVV; sem visita por um tempo',responsavel:'Psicólogo(a)',prazo:'2027-02-01',monitoramento:'Em andamento'},
@@ -217,7 +217,7 @@ function renderDesac(){const c=child();$('#statusDesac').innerHTML=c.desacolhida
 $('#btnLogin').onclick=()=>{const nome=$('#loginNome').value.trim();if(!nome){alert('Coloque seu nome para entrar.');return}
 state.user={nome,funcao:$('#loginFuncao').value};$('#aprovador').value=nome;save();renderAll()};
 $('#btnLogout').onclick=()=>{state.user=null;save();renderAll()};
-$('#btnNova').onclick=()=>{const c=exemplo();Object.assign(c,{nome:'',nascimento:'',mae:'',pai:'',escola:'',vara:'',irmaos:'',medicacao:'nao',medNome:'',visitaSup:'nao',relatorio:'',pia:[{area:'Documentação',objetivo:'',acao:'',responsavel:'',prazo:'',monitoramento:'Em andamento'}]});state.children.push(c);state.selectedId=c.id;save();renderAll();location.hash='#secCadastro'};
+$('#btnNova').onclick=()=>{const c=exemplo();Object.assign(c,{nome:'',nascimento:'',mae:'',pai:'João Exemplo',escola:'',vara:'',irmaos:'',medicacao:'nao',medNome:'',visitaSup:'nao',relatorio:'',pia:[{area:'Documentação',objetivo:'',acao:'',responsavel:'',prazo:'',monitoramento:'Em andamento'}]});state.children.push(c);state.selectedId=c.id;save();renderAll();location.hash='#secCadastro'};
 $('#btnExemplo').onclick=()=>{if(confirm('Restaurar o exemplo fictício? Isso apaga o que está salvo neste navegador.')){const c=exemplo();state.children=[c];state.selectedId=c.id;save();renderAll()}};
 $$('[data-f]').forEach(el=>el.addEventListener('input',()=>{const c=child();c[el.dataset.f]=el.type==='checkbox'?el.checked:el.value;save();renderLista();renderCadastro();renderAprovacao()}));
 $('#btnPiaAdd').onclick=()=>{child().pia.push({area:'Outro',objetivo:'',acao:'',responsavel:'',prazo:'',monitoramento:'Em andamento'});save();renderPia();renderAprovacao()};
