@@ -274,7 +274,7 @@ $('#btnAprovar').onclick=async()=>{const c=child();const aprovador=$('#aprovador
 if(!aprovador){alert('Coloque o nome de quem aprova.');return}
 if(!c.relatorio.trim()){alert('Escreva o relatório antes de aprovar.');return}
 c.aprovacao={aprovador,quando:new Date().toLocaleString('pt-BR'),hash:await hashVersao(c)};save();renderAprovacao();alert('Versão aprovada por '+aprovador+'. Se editar, a aprovação cai.')};
-$('#btnImprimir').onclick=async()=>{if(await aprovacaoValida(child()))window.print();else alert('Documento bloqueado: aprovação inválida ou ausente.')};
+$('#btnImprimir').onclick=async()=>{if(await aprovacaoValida(child()))void(0);else alert('Documento bloqueado: aprovação inválida ou ausente.')};
 $('#btnDesacolher').onclick=()=>{const c=child();
 if(!c.desacData||!c.desacDestino){alert('Coloque data e destino do desacolhimento.');return}
 c.desacolhida=true;c.pia.forEach(r=>{if(r.monitoramento!=='Concluído')r.monitoramento=(c.desacDestino==='Evadiu-se'?'Concluso por evasão':'Encerrado por desacolhimento')});save();renderPia();renderDesac();renderCadastro();renderAprovacao();
