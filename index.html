@@ -148,7 +148,7 @@ relatorio:'',aprovacao:null};}
 let state;
 try{state=JSON.parse(localStorage.getItem(KEY))}catch(e){state=null}
 if(!state||!state.children){const c=exemplo();state={user:null,children:[c],selectedId:c.id}}
-function save(){localStorage.setItem(KEY,JSON.stringify(state));const m=$('#salvoMsg');if(m)m.textContent='Salvo automaticamente neste navegador às '+new Date().toLocaleTimeString('pt-BR')+'.'}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}const m=$('#salvoMsg');if(m)m.textContent='Salvo automaticamente neste navegador às '+new Date().toLocaleTimeString('pt-BR')+'.'}
 function child(){return state.children.find(c=>c.id===state.selectedId)||state.children[0]}
 function idade(c){if(!c.nascimento)return null;const n=new Date(c.nascimento+'T12:00'),h=new Date();let i=h.getFullYear()-n.getFullYear();if(h<new Date(h.getFullYear(),n.getMonth(),n.getDate()))i--;return i}
 function esc(s){return String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
