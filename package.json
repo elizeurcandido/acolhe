@@ -1,0 +1,10 @@
+{
+  "name": "acolhe-prototype-ci",
+  "private": true,
+  "scripts": {
+    "test": "node tests/ci.test.cjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1"
+  }
+}
