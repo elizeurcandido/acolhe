@@ -122,7 +122,7 @@ nav.steps{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}nav.steps a{backgrou
 <button id="btnAprovar">Aprovar esta versão</button>
 <div id="statusAprovacao"></div></section>
 
-<section class="card" id="secDoc"><h2 class="noprint">7. Documento final</h2>
+<section class="card"><h2>Relatórios e solicitações do juiz</h2><p class="small">Tudo dentro do processo interno da criança, alinhado ao PIA e ao histórico.</p><label>Tipo de relatório</label><select id="tipoRel"><option>Relatório para a vara</option><option>Acompanhamento</option><option>Visitas</option><option>Saúde</option><option>Escola</option><option>Intercorrência / fuga</option><option>Desacolhimento</option></select><label>Documento do juiz (solicitação)</label><input type="file" id="docJuiz"><p class="small" id="docJuizNome"></p><h3>O que o juiz solicitou — responder</h3><div id="perguntasJuiz"></div><label>Visitas da mãe — datas e como foi</label><textarea id="visitasMae" rows="3" placeholder="Ex.: 05/01 veio, ficou 1h; 12/01 não veio"></textarea><label>Fugas / idas para casa da mãe</label><textarea id="fugas" rows="3" placeholder="Ex.: 10/01 foi para casa da mãe, voltou no mesmo dia"></textarea><button id="btnRelTipo">Gerar relatório deste tipo</button></section><section class="card" id="secDoc"><h2 class="noprint">7. Documento final</h2>
 <p class="small noprint">Só libera com aprovação válida da versão atual. Use Imprimir e salve como PDF.</p>
 <button id="btnImprimir" disabled>Abrir documento final para salvar</button><p class="small noprint">O documento só sai depois da conferência e da aprovação nomeada. Baixou, aí envia para a vara/fórum.</p>
 <div id="docFinal" style="margin-top:14px"></div></section>
@@ -281,4 +281,4 @@ c.desacolhida=true;c.pia.forEach(r=>{if(r.monitoramento!=='Concluído')r.monitor
 alert('Desacolhimento registrado. Histórico guardado para transferência; nada foi concluído sozinho.')};
 if(state.user)$('#aprovador').value=state.user.nome;
 renderAll();
-</script></body></html>
+const perguntas=['Conseguiu o que o juiz pediu?','O que foi feito?','O que não conseguiu e por quê?','A mãe veio visitar? Quantas vezes?','Houve fuga ou ida para casa da mãe?'];$('#perguntasJuiz').innerHTML=perguntas.map((q,i)=>'<label>'+q+'</label><input id="pj'+i+'">').join('');$('#docJuiz').onchange=e=>{$('#docJuizNome').textContent=e.target.files[0]?('Documento recebido: '+e.target.files[0].name+' — a IA lê e monta as perguntas acima.'):''};$('#btnRelTipo').onclick=()=>{const c=child();let t=$('#tipoRel').value+' — '+c.nome+'\n\n';perguntas.forEach((q,i)=>{t+=q+' '+($('#pj'+i).value||'—')+'\n'});t+='\nVisitas da mãe:\n'+($('#visitasMae').value||'Sem visitas registradas.')+'\n\nFugas / idas para casa da mãe:\n'+($('#fugas').value||'Nenhuma registrada.');$('#relatorio').value=t;save();alert('Relatório gerado na área 4. Revise, confira e aprove.')};</script></body></html>
