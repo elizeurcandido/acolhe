@@ -151,7 +151,7 @@ relatorio:"Excelentíssimo(a) Senhor(a) Juiz(a) da Vara da Infância e da Juvent
 let state;
 try{state=JSON.parse(localStorage.getItem(KEY))}catch(e){state=null}
 if(!state||!state.children){const c=exemplo();state={user:null,children:[c],selectedId:c.id}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}const m=$('#salvoMsg');const t='Salvo automaticamente às '+new Date().toLocaleTimeString('pt-BR')+'.';if(m)m.textContent=t;const topo=$('#salvoTopo');if(topo)topo.textContent=t}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}const t='Salvo automaticamente às '+new Date().toLocaleTimeString('pt-BR')+'.';['#salvoMsg','#salvoTopo'].forEach(sel=>{const m=$(sel);if(m){m.textContent=t;m.style.transition='opacity .6s';m.style.opacity='1'}});clearTimeout(window._st);window._st=setTimeout(()=>{['#salvoMsg','#salvoTopo'].forEach(sel=>{const m=$(sel);if(m)m.style.opacity='0'})},4000)}
 function child(){return state.children.find(c=>c.id===state.selectedId)||state.children[0]}
 function idade(c){if(!c.nascimento)return null;const n=new Date(c.nascimento+'T12:00'),h=new Date();let i=h.getFullYear()-n.getFullYear();if(h<new Date(h.getFullYear(),n.getMonth(),n.getDate()))i--;return i}
 function esc(s){return String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
