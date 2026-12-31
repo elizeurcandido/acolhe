@@ -173,8 +173,9 @@ async function main() {
     });
 
     await check('a seleção de cadastro mantém PIA e relatório isolados', async () => {
-      const first = child('crianca-a');
+      const first = child('crianca-a', { mae: 'Mãe Sintética A' });
       const second = child('crianca-b', {
+        mae: 'Mãe Sintética B',
         piaContexto: 'Contexto exclusivo sintético B.',
         relatorio: 'Relatório exclusivo sintético B.'
       });
@@ -183,12 +184,98 @@ async function main() {
         const { page } = session;
         assert.equal(await page.locator('#piaContexto').inputValue(), first.piaContexto);
         assert.equal(await page.locator('#relatorio').inputValue(), first.relatorio);
+        const sourceA = await page.locator('#piaIdentificacao').textContent();
+        assert.match(sourceA, /Criança Fictícia A/);
+        assert.match(sourceA, /Mãe Sintética A/);
         await page.locator('#listaCriancas .childbtn').nth(1).click();
         assert.equal(await page.locator('#piaContexto').inputValue(), second.piaContexto);
         assert.equal(await page.locator('#relatorio').inputValue(), second.relatorio);
+        const sourceB = await page.locator('#piaIdentificacao').textContent();
+        assert.match(sourceB, /Criança Fictícia B/);
+        assert.match(sourceB, /Mãe Sintética B/);
+        assert.doesNotMatch(sourceB, /Mãe Sintética A/);
         await page.locator('#listaCriancas .childbtn').nth(0).click();
         assert.equal(await page.locator('#piaContexto').inputValue(), first.piaContexto);
         assert.equal(await page.locator('#relatorio').inputValue(), first.relatorio);
+      } finally {
+        await closePage(session);
+      }
+    });
+
+    await check('áreas, status e contribuições aceitam escolhas guiadas e valores personalizados no documento', async () => {
+      const session = await newPage(state([child('crianca-a')]));
+      try {
+        const { page } = session;
+        await page.locator('nav.steps a[href="#secPia"]').click();
+        const source = await page.locator('#piaIdentificacao').textContent();
+        assert.match(source, /Criança Fictícia A/);
+        assert.match(source, /Familiar Fictício A/);
+        assert.match(source, /Não informado no cadastro/);
+        assert.equal(await page.locator('#pia-area-choice-0 option').count(), 10);
+        assert.equal(await page.locator('#pia-status-choice-0 option').count(), 12);
+
+        await page.locator('#pia-area-choice-0').selectOption('__outra__');
+        await page.locator('[data-pia-custom-field="area"]').fill('Área Sintética Personalizada');
+        await page.locator('#pia-status-choice-0').selectOption('__outra__');
+        await page.locator('[data-pia-custom-field="monitoramento"]').fill('Status Sintético Personalizado');
+
+        await page.locator('#piaAporteOrigem').selectOption('__outra__');
+        await page.locator('#piaAporteOrigemOutro').fill('Origem Sintética Personalizada');
+        await page.locator('#piaAporteFonte').fill('Participante Sintético');
+        await page.locator('#piaAporteData').fill('2026-12-30');
+        await page.locator('#piaAporteTexto').fill('Contribuição sintética de teste.');
+        await page.locator('#btnPiaAporte').click();
+
+        const result = await page.evaluate(() => {
+          const c = child();
+          return {
+            area: c.pia[0].area,
+            status: c.pia[0].monitoramento,
+            origin: c.piaAportes[0]?.origem,
+            preview: renderPiaDocumento(c, value => value, idade(c))
+          };
+        });
+        assert.equal(result.area, 'Área Sintética Personalizada');
+        assert.equal(result.status, 'Status Sintético Personalizado');
+        assert.equal(result.origin, 'Origem Sintética Personalizada');
+        assert.match(result.preview, /Criança Fictícia A/);
+        assert.match(result.preview, /Familiar Fictício A/);
+        assert.match(result.preview, /Área Sintética Personalizada/);
+        assert.match(result.preview, /Status Sintético Personalizado/);
+        assert.match(result.preview, /Origem Sintética Personalizada/);
+      } finally {
+        await closePage(session);
+      }
+    });
+
+    await check('layout móvel do PIA mantém cartões, navegação e controlos utilizáveis sem overflow horizontal', async () => {
+      const session = await newPage(state([child('crianca-a')]));
+      try {
+        const { page } = session;
+        await page.setViewportSize({ width: 390, height: 844 });
+        await page.locator('nav.steps a[href="#secPia"]').click();
+        const metrics = await page.evaluate(() => {
+          const card = document.querySelector('#piaBody .pia-card');
+          const fields = document.querySelector('#piaBody .pia-card-fields');
+          const select = document.querySelector('#pia-area-choice-0');
+          const nav = document.querySelector('nav.steps a[href="#secPia"]');
+          return {
+            viewport: window.innerWidth,
+            documentWidth: document.documentElement.scrollWidth,
+            cardWidth: card.scrollWidth,
+            cardClientWidth: card.clientWidth,
+            columns: getComputedStyle(fields).gridTemplateColumns,
+            selectHeight: select.getBoundingClientRect().height,
+            navHeight: nav.getBoundingClientRect().height,
+            cards: document.querySelectorAll('#piaBody .pia-card').length
+          };
+        });
+        assert.equal(metrics.cards, 1);
+        assert.equal(metrics.cardWidth, metrics.cardClientWidth);
+        assert.ok(metrics.documentWidth <= metrics.viewport, `document overflow: ${metrics.documentWidth} > ${metrics.viewport}`);
+        assert.ok(metrics.selectHeight >= 44, `select height ${metrics.selectHeight}px`);
+        assert.ok(metrics.navHeight >= 44, `navigation height ${metrics.navHeight}px`);
+        assert.equal(metrics.columns.split(' ').length, 1, `expected one mobile column, got ${metrics.columns}`);
       } finally {
         await closePage(session);
       }
