@@ -44,7 +44,7 @@ nav.steps{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}nav.steps a{backgrou
 <button id="btnLogin">Entrar no Acolhe</button></section>
 
 <div id="app" class="hidden">
-<nav class="steps"><a href="#secCriancas">1 Crianças</a><a href="#secCadastro">2 Cadastro</a><a href="#secPia">3 PIA</a><a href="#secRelatorio">4 Relatório</a><a href="#secConferencia">5 Conferência</a><a href="#secAprovacao">6 Aprovação</a><a href="#secDoc">7 Documento final</a><a href="#secDesacolhimento">8 Desacolhimento</a></nav>
+<nav class="steps"><a href="#secCriancas">1 Crianças</a><a href="#secCadastro">2 Cadastro</a><a href="#secMedOrientador">Medicação do orientador</a><a href="#secPia">3 PIA</a><a href="#secRelatorio">4 Relatório</a><a href="#secConferencia">5 Conferência</a><a href="#secAprovacao">6 Aprovação</a><a href="#secDoc">7 Documento final</a><a href="#secDesacolhimento">8 Desacolhimento</a></nav>
 <div class="warn"><strong>Dados fictícios apenas.</strong> Este protótipo salva tudo no seu navegador (localStorage). Nunca coloque dados reais de criança aqui.</div>
 
 <section class="card" id="secCriancas"><h2>1. Crianças atendidas</h2><div id="listaCriancas"></div>
@@ -95,6 +95,7 @@ nav.steps{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}nav.steps a{backgrou
 <p class="small">O sistema só puxa a mãe desta criança. Nunca nome de outra família.</p></div>
 <p class="ok" id="salvoMsg">Salvo automaticamente neste navegador.</p></section>
 
+<section class="card" id="secMedOrientador"><h2>Documento do orientador — medicação</h2><p class="small">É este documento que o orientador recebe para medicar a criança no plantão.</p><div id="relMedDoc"></div><button onclick="window.print()">Imprimir documento do orientador</button></section>
 <section class="card" id="secPia"><h2>3. PIA — Plano Individual de Atendimento</h2>
 <p class="small">Edite direto na tabela. Cada irmão tem seu próprio PIA.</p>
 <div class="tablewrap"><table><thead><tr><th>Área</th><th>Objetivo</th><th>Ação</th><th>Responsável</th><th>Prazo</th><th>Monitoramento</th><th></th></tr></thead><tbody id="piaBody"></tbody></table></div>
@@ -176,7 +177,7 @@ if(c.medicacao==='sim'&&!c.medNome)p.push('Medicação marcada, mas sem nome da 
 if(c.visitaSup==='sim'&&!c.mae)p.push('Visita supervisionada sem nome da mãe no cadastro.');
 if(c.desacDestino==='Evadiu-se'&&!c.boArquivo)p.push('Evasão sem B.O. enviado.');
 $('#pendencias').innerHTML=p.length?'<div class="warn"><strong>Pendências:</strong><ul>'+p.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul></div>':'<div class="ok">Sem pendências de cadastro.</div>';
-$('#relMed').innerHTML=c.medicacao==='sim'?`<h3>Relatório de medicação (para orientadores)</h3><div class="tablewrap"><table><tr><th>Criança</th><th>Medicação</th><th>Dia</th><th>Horário</th><th>Responsável</th></tr><tr><td>${esc(c.nome)}</td><td>${esc(c.medNome)} ${esc(c.medDose)}</td><td>${esc(c.medDia)}</td><td>${esc(c.medHora)}</td><td>${esc(c.medResp)}</td></tr></table></div><p class="small">Registrar cada administração no plantão.</p>`:'';
+const _medHtml=c.medicacao==='sim'?`<h3>Relatório de medicação (para orientadores)</h3><div class="tablewrap"><table><tr><th>Criança</th><th>Medicação</th><th>Dia</th><th>Horário</th><th>Responsável</th></tr><tr><td>${esc(c.nome)}</td><td>${esc(c.medNome)} ${esc(c.medDose)}</td><td>${esc(c.medDia)}</td><td>${esc(c.medHora)}</td><td>${esc(c.medResp)}</td></tr></table></div><p class="small">Registrar cada administração no plantão.</p>`:'<p>Sem medicação cadastrada para esta criança.</p>';$('#relMed').innerHTML=_medHtml;const _d=$('#relMedDoc');if(_d)_d.innerHTML=_medHtml;
 }
 function renderPia(){const c=child();const areas=['Documentação','Vínculos familiares','Saúde','Educação','Lazer e autonomia','Bem-estar psicoafetivo','Relatórios ao fórum','Outro'];
 const mon=['Em andamento','Conclusivo','Aguardando','Reavaliar prazo'];
