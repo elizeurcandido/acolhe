@@ -200,7 +200,7 @@ $$('[data-pia]').forEach(el=>el.oninput=()=>{c.pia[+el.dataset.pia][el.dataset.k
 $$('[data-del]').forEach(b=>b.onclick=()=>{c.pia.splice(+b.dataset.del,1);save();renderPia();renderAprovacao();renderDoc()});
 }
 function renderRelatorio(){$('#relatorio').value=child().relatorio||''}
-async function hashVersao(c){const base=JSON.stringify(c);
+async function hashVersao(c){const copia={...c};delete copia.aprovacao;const base=JSON.stringify(copia);
 try{const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(base));return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('')}catch(e){let h=0;for(let i=0;i<base.length;i++){h=(h*31+base.charCodeAt(i))>>>0}return 'fallback-'+h.toString(16).padStart(8,'0')+'-'+base.length}}
 async function aprovacaoValida(c){if(!c.aprovacao)return false;return (await hashVersao(c))===c.aprovacao.hash}
 async function renderAprovacao(){const c=child();const box=$('#statusAprovacao');
